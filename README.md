@@ -106,7 +106,7 @@ interface f0/0
  no shutdown
  ip address 43.43.3.1 255.255.255.0
 
-ip route 0.0.0.0 0.0.0.0 43.43.3.253    ! 방화벽 Outside IP를 GW로
+ip route 0.0.0.0 0.0.0.0 43.43.3.253   ! 방화벽 Outside IP를 GW로
 ```
 
 ### R2
@@ -142,7 +142,7 @@ router ospf 1
  network 43.43.24.2 0.0.0.0 area 0
  network 43.43.23.2 0.0.0.0 area 0
  network 43.43.25.2 0.0.0.0 area 0
- default-information originate          ! 기본 경로 OSPF로 광고
+ default-information originate         ! 기본 경로 OSPF로 광고
 
 ip route 0.0.0.0 0.0.0.0 43.43.5.253   ! 방화벽 Outside IP를 GW로
 ip route 43.43.3.0 255.255.255.0 43.43.5.253
@@ -216,7 +216,7 @@ router eigrp 43
  no auto-summary
  network 43.43.55.5 0.0.0.0
  network 43.43.155.5 0.0.0.0
- redistribute ospf 1 metric 1 1 1 1 1 ! OSPF → EIGRP 재분배
+ redistribute ospf 1 metric 1 1 1 1 1  ! OSPF → EIGRP 재분배
 ```
 
 <br>
@@ -371,7 +371,7 @@ interface g2
 ### 5-3. Context c1 라우팅
 
 ```asa
-route outside 0.0.0.0 0.0.0.0 43.43.5.2           ! 기본 경로 → R2
+route outside 0.0.0.0 0.0.0.0 43.43.5.2            ! 기본 경로 → R2
 route inside 150.1.43.0 255.255.255.0 43.43.2.250  ! Inside 내부망
 route DMZ3 43.43.0.1 255.255.255.255 43.43.3.1     ! R1 Loopback
 ```
