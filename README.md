@@ -19,7 +19,8 @@
 
 ## 구성도
 
-image
+![Physical](images/physical_diagram.png)
+![Logical](images/logical_diagram.png)
 
 
 ### 보안 구역 (Security Zone)
